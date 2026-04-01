@@ -148,12 +148,15 @@ claude_on_gcp/
 ---
 
 ### Phase 6: テスト・動作確認
-- [ ] ローカルでサンプルタスク実行確認
-- [ ] Cloud Run 上でヘルスチェック確認
-- [ ] Cloud Scheduler → タスク自動実行確認
-- [ ] Firestore に履歴が保存されることを確認
-- [ ] エラー時のリトライ・ログ出力確認
-**ステータス:** 未着手
+- [x] ローカルでサーバー起動確認（uvicorn）
+- [x] GET /health — 正常応答確認
+- [x] GET /tasks — タスク一覧取得確認（hello, summarize）
+- [x] POST /run — API Key 未設定時の適切なエラーハンドリング確認
+- [ ] POST /run — API Key 設定後のサンプルタスク実行確認
+- [ ] Cloud Run 上でヘルスチェック確認（デプロイ後）
+- [ ] Cloud Scheduler → タスク自動実行確認（デプロイ後）
+- [ ] Firestore に履歴が保存されることを確認（デプロイ後）
+**ステータス:** ローカル基本動作確認完了
 
 ---
 

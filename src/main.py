@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
 from src.config import get_settings
+from src.history import get_history, save_run_result
 from src.runner import RunResult, run_agent
 from src.tasks.example import register_example_tasks
 from src.tasks.registry import get_task, list_tasks
@@ -77,6 +78,8 @@ async def run_task(req: RunRequest):
         max_turns=task_def.max_turns,
     )
 
+    await save_run_result(result)
+
     return RunResponse(
         task_name=result.task_name,
         status=result.status,
@@ -87,6 +90,12 @@ async def run_task(req: RunRequest):
         elapsed_seconds=round(result.elapsed_seconds, 2),
         error=result.error,
     )
+
+
+@app.get("/history")
+async def history(limit: int = 20, task_name: str | None = None):
+    records = await get_history(limit=limit, task_name=task_name)
+    return {"history": records}
 
 
 @app.post("/run/scheduler")

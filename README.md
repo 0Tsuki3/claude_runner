@@ -84,8 +84,46 @@ uvicorn src.main:app --reload --port 8080
 
 ## デプロイ
 
-Cloud Build でビルド・デプロイする:
+### 事前準備（初回のみ）
 
 ```bash
-gcloud builds submit --config cloudbuild.yaml
+PROJECT_ID=kurukuru-data-platform
+REGION=asia-northeast1
+
+# Anthropic API Key を Secret Manager に登録
+echo -n "sk-ant-xxxxx" | gcloud secrets create anthropic-api-key \
+  --data-file=- --project=$PROJECT_ID
+
+# Cloud Run サービスアカウントに Secret Manager アクセス権を付与
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:$(gcloud iam service-accounts list --filter='displayName:Compute Engine default' --format='value(email)' --project=$PROJECT_ID)" \
+  --role="roles/secretmanager.secretAccessor"
+
+# Artifact Registry リポジトリ作成（未作成の場合）
+gcloud artifacts repositories create cloud-run-source-deploy \
+  --repository-format=docker --location=$REGION --project=$PROJECT_ID
+```
+
+### ビルド・デプロイ
+
+```bash
+gcloud builds submit --config cloudbuild.yaml --project=$PROJECT_ID
+```
+
+### Cloud Scheduler ジョブ作成
+
+```bash
+SERVICE_URL=$(gcloud run services describe claude-runner \
+  --region=$REGION --format='value(status.url)' --project=$PROJECT_ID)
+
+gcloud scheduler jobs create http claude-runner-hello \
+  --schedule="0 9 * * *" \
+  --uri="${SERVICE_URL}/run/scheduler" \
+  --http-method=POST \
+  --headers="Content-Type=application/json" \
+  --body='{"task_name": "hello"}' \
+  --oidc-service-account-email="$(gcloud iam service-accounts list --filter='displayName:Compute Engine default' --format='value(email)' --project=$PROJECT_ID)" \
+  --oidc-token-audience="${SERVICE_URL}" \
+  --location=$REGION \
+  --project=$PROJECT_ID
 ```

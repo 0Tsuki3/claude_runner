@@ -138,12 +138,12 @@ claude_on_gcp/
 ---
 
 ### Phase 5: GCP デプロイ・Cloud Scheduler 設定
-- [ ] Cloud Build（cloudbuild.yaml）設定
-- [ ] Cloud Run Service へデプロイ
-- [ ] Secret Manager に Anthropic API Key を登録
-- [ ] Cloud Scheduler ジョブ作成（サンプルタスクの定期実行）
-- [ ] OIDC 認証の設定（Cloud Scheduler → Cloud Run）
-**ステータス:** 未着手
+- [x] Cloud Build（cloudbuild.yaml）設定
+- [ ] Cloud Run Service へデプロイ（手動実行）
+- [ ] Secret Manager に Anthropic API Key を登録（手動実行）
+- [ ] Cloud Scheduler ジョブ作成（手動実行）
+- [ ] OIDC 認証の設定（cloudbuild.yaml に --no-allow-unauthenticated 設定済み）
+**ステータス:** コード準備完了（デプロイは手動実行）
 
 ---
 

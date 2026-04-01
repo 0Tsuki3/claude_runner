@@ -116,15 +116,16 @@ claude_on_gcp/
 ---
 
 ### Phase 3: タスク管理・HTTP エンドポイント
-- [ ] `src/tasks/registry.py` — タスク定義の登録・ルックアップ
+- [x] `src/tasks/registry.py` — タスク定義の登録・ルックアップ
   - タスク名 → (system prompt, tools, 設定) のマッピング
-- [ ] `src/tasks/example.py` — サンプルタスク（動作確認用）
-- [ ] `src/main.py` — FastAPI アプリ
+- [x] `src/tasks/example.py` — サンプルタスク（動作確認用）
+- [x] `src/main.py` — FastAPI アプリ
   - `POST /run` — タスク名を受け取り Claude を実行
   - `GET /health` — ヘルスチェック
   - `GET /tasks` — 登録済みタスク一覧
-- [ ] 認証ミドルウェア（Cloud Scheduler / 内部通信用の OIDC トークン検証）
-**ステータス:** 未着手
+  - `POST /run/scheduler` — Cloud Scheduler 用エンドポイント
+- [ ] 認証ミドルウェア（Cloud Scheduler / 内部通信用の OIDC トークン検証）→ Phase 5 で実装
+**ステータス:** 完了
 
 ---
 

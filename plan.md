@@ -94,24 +94,24 @@ claude_on_gcp/
 ## 🚀 実装フェーズ
 
 ### Phase 1: 環境構築
-- [ ] `claude_on_gcp/claude_runner/` ディレクトリ作成
-- [ ] git init・.gitignore 作成
-- [ ] requirements.txt 作成（anthropic, fastapi, uvicorn, google-cloud-firestore, google-cloud-secret-manager）
-- [ ] .env.example 作成
-- [ ] Dockerfile 作成
-- [ ] README.md 初版作成
-**ステータス:** 未着手
+- [x] `claude_on_gcp/claude_runner/` ディレクトリ作成
+- [x] git init・.gitignore 作成
+- [x] requirements.txt 作成（anthropic, fastapi, uvicorn, google-cloud-firestore, google-cloud-secret-manager）
+- [x] .env.example 作成
+- [x] Dockerfile 作成
+- [x] README.md 初版作成
+**ステータス:** 完了
 
 ---
 
 ### Phase 2: コア実装（Claude Runner）
-- [ ] `src/config.py` — 環境変数読み込み・Secret Manager 連携
-- [ ] `src/runner.py` — Claude API 呼び出しのコアロジック
+- [x] `src/config.py` — 環境変数読み込み・Secret Manager 連携
+- [x] `src/runner.py` — Claude API 呼び出しのコアロジック
   - メッセージ送信 → tool use レスポンス → ツール実行 → 再送信のループ
   - タイムアウト・リトライ・エラーハンドリング
-- [ ] `src/tools/base.py` — tool use 用のツール定義インターフェース
+- [x] `src/tools/base.py` — tool use 用のツール定義インターフェース
   - ツールのスキーマ定義と実行を統一的に扱う仕組み
-**ステータス:** 未着手
+**ステータス:** 完了
 
 ---
 
